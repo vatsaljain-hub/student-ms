@@ -1,0 +1,118 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\models\\api.models.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Angular-Client\\src\\app\\models\\api.models.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21DA8F77-95FC-365F-3225-B17C58015FE6}|Student-management-system\\Student-management-system.csproj|c:\\users\\vatsalj\\onedrive - dpr construction\\desktop\\projects\\student-ms\\student-management-system\\student-management-system\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21DA8F77-95FC-365F-3225-B17C58015FE6}|Student-management-system\\Student-management-system.csproj|solutionrelative:student-management-system\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Angular-Client\\src\\app\\components\\students\\students.component.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Angular-Client\\src\\app\\components\\students\\students.component.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "students.component.html",
+              "DocumentMoniker": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.html",
+              "RelativeDocumentMoniker": "Angular-Client\\src\\app\\components\\students\\students.component.html",
+              "ToolTip": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.html",
+              "RelativeToolTip": "Angular-Client\\src\\app\\components\\students\\students.component.html",
+              "ViewState": "AgIAAG0AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-04-05T05:16:46.254Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "students.component.ts",
+              "DocumentMoniker": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.ts",
+              "RelativeDocumentMoniker": "Angular-Client\\src\\app\\components\\students\\students.component.ts",
+              "ToolTip": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\components\\students\\students.component.ts",
+              "RelativeToolTip": "Angular-Client\\src\\app\\components\\students\\students.component.ts",
+              "ViewState": "AgIAAJUAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-04-05T05:16:33.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "api.models.ts",
+              "DocumentMoniker": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\models\\api.models.ts",
+              "RelativeDocumentMoniker": "Angular-Client\\src\\app\\models\\api.models.ts",
+              "ToolTip": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Angular-Client\\src\\app\\models\\api.models.ts",
+              "RelativeToolTip": "Angular-Client\\src\\app\\models\\api.models.ts",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-04-05T05:16:30.88Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StudentService.cs",
+              "DocumentMoniker": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Student-management-system\\Services\\StudentService.cs",
+              "RelativeDocumentMoniker": "Student-management-system\\Services\\StudentService.cs",
+              "ToolTip": "C:\\Users\\vatsalj\\OneDrive - DPR Construction\\Desktop\\Projects\\student-ms\\Student-management-system\\Student-management-system\\Services\\StudentService.cs",
+              "RelativeToolTip": "Student-management-system\\Services\\StudentService.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAABUAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T05:10:05.896Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

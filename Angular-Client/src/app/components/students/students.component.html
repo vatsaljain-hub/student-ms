@@ -1,0 +1,117 @@
+<div class="container">
+  <div class="header">
+    <h1>Student Management System</h1>
+    <button (click)="logout()" class="btn-logout">Logout</button>
+  </div>
+
+  <div *ngIf="success" class="success-message">
+    {{ success }}
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div class="actions">
+    <button (click)="loadStudents()" class="btn-primary">Refresh</button>
+    <button (click)="toggleForm()" class="btn-primary">
+      {{ showForm ? 'Cancel' : 'Add New Student' }}
+    </button>
+  </div>
+
+  <!-- Form Section -->
+  <div *ngIf="showForm" class="form-section">
+    <h2>{{ editingId ? 'Edit Student' : 'Add New Student' }}</h2>
+
+    <form (ngSubmit)="saveStudent()">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="formData.name"
+          name="name"
+          placeholder="Enter student name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="formData.email"
+          name="email"
+          placeholder="Enter student email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age:</label>
+        <input
+          type="number"
+          id="age"
+          [(ngModel)]="formData.age"
+          name="age"
+          placeholder="Enter student age"
+          min="1"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course:</label>
+        <input
+          type="text"
+          id="course"
+          [(ngModel)]="formData.course"
+          name="course"
+          placeholder="Enter course name"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-success" [disabled]="loading">
+          {{ loading ? 'Saving...' : 'Save' }}
+        </button>
+        <button type="button" (click)="resetForm(); showForm = false" class="btn-cancel">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Students List Section -->
+  <div class="students-section">
+    <h2>Students List</h2>
+
+    <div *ngIf="loading && !showForm" class="loading">Loading...</div>
+
+    <div *ngIf="students.length === 0 && !loading" class="empty-state">
+      <p>No students found. Add one to get started!</p>
+    </div>
+
+    <div *ngIf="students.length > 0" class="students-grid">
+      <div *ngFor="let student of students" class="student-card">
+        <div class="card-header">
+          <h3>{{ student.name }}</h3>
+          <div class="card-actions">
+            <button (click)="editStudent(student)" class="btn-edit">Edit</button>
+            <button (click)="deleteStudent(student.id)" class="btn-delete">Delete</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p><strong>ID:</strong> {{ student.id }}</p>
+          <p><strong>Email:</strong> {{ student.email }}</p>
+          <p><strong>Age:</strong> {{ student.age }}</p>
+          <p><strong>Course:</strong> {{ student.course }}</p>
+          <p><strong>Enrolled:</strong> {{ student.enrollmentDate | date: 'short' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

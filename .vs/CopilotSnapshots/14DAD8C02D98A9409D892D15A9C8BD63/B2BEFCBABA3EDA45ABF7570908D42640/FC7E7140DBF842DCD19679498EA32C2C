@@ -1,0 +1,321 @@
+﻿# Student Management System - ASP.NET Core Web API
+
+A comprehensive Student Management System built with ASP.NET Core Web API, featuring JWT authentication, Entity Framework Core, SQL Server, and a clean layered architecture.
+
+## Features
+
+✅ **CRUD Operations** - Get all students, add new, update, and delete students  
+✅ **JWT Authentication** - Secure endpoints with JWT tokens  
+✅ **Global Exception Handling** - Centralized error handling middleware  
+✅ **Logging** - Serilog integration for structured logging  
+✅ **Swagger Documentation** - Interactive API documentation  
+✅ **Layered Architecture** - Clean separation of concerns (Controllers, Services, Repositories)  
+✅ **Database** - SQL Server with Entity Framework Core  
+✅ **Data Validation** - Input validation and model state checks  
+
+## Tech Stack
+
+- **Framework**: ASP.NET Core 10.0
+- **Database**: SQL Server (LocalDB)
+- **ORM**: Entity Framework Core 10.0
+- **Authentication**: JWT (System.IdentityModel.Tokens.Jwt)
+- **API Documentation**: Swagger/OpenAPI
+- **Logging**: Serilog
+- **Serialization**: System.Text.Json
+
+## Project Structure
+
+```
+Student-management-system/
+├── Controllers/
+│   ├── AuthController.cs          # JWT token generation
+│   └── StudentsController.cs       # Student CRUD operations
+├── Services/
+│   ├── IStudentService.cs         # Service interface
+│   └── StudentService.cs          # Business logic
+├── Repositories/
+│   ├── IStudentRepository.cs      # Repository interface
+│   └── StudentRepository.cs       # Data access logic
+├── Models/
+│   └── Student.cs                 # Student entity model
+├── DTOs/
+│   ├── CreateStudentDto.cs        # DTO for creating student
+│   ├── UpdateStudentDto.cs        # DTO for updating student
+│   └── StudentDto.cs              # DTO for student response
+├── Data/
+│   └── ApplicationDbContext.cs    # EF Core DbContext
+├── Middleware/
+│   └── GlobalExceptionHandlingMiddleware.cs  # Exception handling
+├── Authentication/
+│   └── JwtSettings.cs             # JWT configuration
+├── Program.cs                     # Application setup
+├── appsettings.json               # Configuration
+└── appsettings.Development.json   # Development configuration
+```
+
+## Database Schema
+
+### Students Table
+```sql
+CREATE TABLE Students (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    Age INT NOT NULL,
+    Course NVARCHAR(100) NOT NULL,
+    CreatedDate DATETIME2 NOT NULL DEFAULT GETUTCDATE()
+)
+```
+
+## Setup Instructions
+
+### Prerequisites
+- .NET 10 SDK
+- SQL Server (LocalDB or full version)
+- Visual Studio Community 2026 or any code editor
+
+### Installation & Configuration
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd Student-management-system
+   ```
+
+2. **Install dependencies**
+   ```bash
+   dotnet restore
+   ```
+
+3. **Update Database Connection String** (if using different SQL Server)
+   
+   Edit `appsettings.json`:
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Server=YOUR_SERVER;Database=StudentManagementDb;Integrated Security=true;"
+   }
+   ```
+
+4. **Update JWT Secret Key** (IMPORTANT for production)
+   
+   Edit `appsettings.json`:
+   ```json
+   "JwtSettings": {
+     "SecretKey": "your-super-secret-key-change-this-in-production-at-least-32-characters",
+     "Issuer": "StudentManagementAPI",
+     "Audience": "StudentManagementClient",
+     "ExpirationMinutes": 60
+   }
+   ```
+
+5. **Run Entity Framework Migrations**
+   ```bash
+   dotnet ef database update
+   ```
+
+6. **Run the Application**
+   ```bash
+   dotnet run
+   ```
+
+   The application will start at: `https://localhost:7000` (or port assigned by your environment)
+
+## API Endpoints
+
+### Authentication
+- **POST** `/api/auth/login` - Get JWT token (no authentication required)
+
+### Students (All endpoints require JWT token)
+- **GET** `/api/students` - Get all students
+- **GET** `/api/students/{id}` - Get student by ID
+- **POST** `/api/students` - Create a new student
+- **PUT** `/api/students/{id}` - Update a student
+- **DELETE** `/api/students/{id}` - Delete a student
+
+## Usage Examples
+
+### 1. Get JWT Token
+```bash
+curl -X POST https://localhost:7000/api/auth/login
+```
+
+**Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "expiresIn": 3600
+}
+```
+
+### 2. Create a Student
+```bash
+curl -X POST https://localhost:7000/api/students \
+  -H "Authorization: Bearer <your-jwt-token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "age": 20,
+    "course": "Computer Science"
+  }'
+```
+
+### 3. Get All Students
+```bash
+curl -X GET https://localhost:7000/api/students \
+  -H "Authorization: Bearer <your-jwt-token>"
+```
+
+### 4. Update a Student
+```bash
+curl -X PUT https://localhost:7000/api/students/1 \
+  -H "Authorization: Bearer <your-jwt-token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "age": 21,
+    "course": "Information Technology"
+  }'
+```
+
+### 5. Delete a Student
+```bash
+curl -X DELETE https://localhost:7000/api/students/1 \
+  -H "Authorization: Bearer <your-jwt-token>"
+```
+
+## Swagger Documentation
+
+Once the application is running, visit:
+```
+https://localhost:7000/
+```
+
+The Swagger UI will display all available endpoints with detailed documentation and the ability to test them directly.
+
+## Global Exception Handling
+
+The application includes a global exception handling middleware that catches all unhandled exceptions and returns appropriate HTTP status codes:
+
+- **404 Not Found** - KeyNotFoundException
+- **400 Bad Request** - ArgumentException
+- **500 Internal Server Error** - All other exceptions
+
+All errors are logged with Serilog.
+
+## Logging
+
+Logs are configured to write to:
+- **Console** - Real-time log output in development
+- **Files** - Daily log files in `logs/` directory (e.g., `log-20240101.txt`)
+
+Minimum log level: **Information**
+
+## Security Features
+
+1. **JWT Authentication** - All student endpoints are protected with JWT
+2. **Token Expiration** - Tokens expire after 60 minutes (configurable)
+3. **HTTPS** - HTTPS redirection enforced
+4. **Data Validation** - Input validation on all DTOs
+5. **SQL Injection Prevention** - Using Entity Framework Core parameterized queries
+
+## Testing the API
+
+### Using Swagger UI
+1. Start the application
+2. Navigate to `https://localhost:7000/`
+3. Click "Authorize" button
+4. Paste the JWT token from login response
+5. Test endpoints directly from the UI
+
+### Using Postman
+1. Set up a login request to get JWT token
+2. Copy the token value
+3. Add it to the Authorization header: `Bearer <token>`
+4. Test other endpoints
+
+## Production Deployment Checklist
+
+- [ ] Change JWT SecretKey to a strong, random value (minimum 32 characters)
+- [ ] Update connection string to production SQL Server
+- [ ] Change JwtSettings Issuer and Audience
+- [ ] Set environment to Production (not Development)
+- [ ] Configure proper logging level (Warning or Error)
+- [ ] Enable CORS if frontend is on different domain
+- [ ] Set up HTTPS with valid certificates
+- [ ] Configure database backups
+- [ ] Implement rate limiting (optional)
+- [ ] Add request logging middleware (optional)
+
+## Bonus Features (Optional)
+
+### Unit Testing
+Create a test project with xUnit/NUnit to test:
+- Service layer business logic
+- Repository data access
+- Controller endpoints
+- Exception handling
+
+### Docker
+Create a `Dockerfile` to containerize the application:
+```dockerfile
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY ["Student-management-system.csproj", "."]
+RUN dotnet restore
+COPY . .
+RUN dotnet build -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "Student-management-system.dll"]
+```
+
+### Angular/React UI
+Build a frontend application to interact with the API:
+- Login page to get JWT token
+- Student list view
+- Create/Edit student forms
+- Delete functionality
+
+## Troubleshooting
+
+### Database Connection Issues
+- Verify SQL Server is running
+- Check connection string in `appsettings.json`
+- Ensure LocalDB is installed: `SqlLocalDB info`
+
+### Migration Errors
+```bash
+# Delete and recreate the database
+dotnet ef database drop -f
+dotnet ef database update
+```
+
+### JWT Token Issues
+- Ensure SecretKey is at least 32 characters
+- Verify token is included in Authorization header: `Bearer <token>`
+- Check token hasn't expired
+- Verify Issuer and Audience match configuration
+
+## License
+
+This project is open source and available for educational purposes.
+
+## Author
+
+Created as part of Student Management System assignment for ASP.NET Core Web API development.
+
+## Support
+
+For issues or questions, please create an issue in the repository.

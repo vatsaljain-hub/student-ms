@@ -1,0 +1,313 @@
+﻿# Quick Start Guide - Student Management System
+
+## Project Overview
+
+This is a **complete ASP.NET Core 10.0 Web API** for managing students with JWT authentication, Entity Framework Core, SQL Server, and clean layered architecture.
+
+## ✅ What Has Been Built
+
+### ✓ Core Features
+- ✅ **CRUD Operations** - Get all students, get by ID, create, update, delete
+- ✅ **JWT Authentication** - Secure endpoint with bearer token
+- ✅ **Global Exception Handling** - Centralized error middleware
+- ✅ **Serilog Logging** - Console and file logging
+- ✅ **Swagger/OpenAPI** - Interactive API documentation
+- ✅ **Layered Architecture** - Controllers → Services → Repositories → DbContext
+- ✅ **SQL Server Integration** - LocalDB with Entity Framework Core
+
+### ✓ Project Structure
+```
+Student-management-system/
+├── Models/
+│   └── Student.cs                          # Entity model
+├── Data/
+│   └── ApplicationDbContext.cs             # EF Core DbContext
+├── DTOs/
+│   ├── CreateStudentDto.cs                 # Create request
+│   ├── UpdateStudentDto.cs                 # Update request
+│   └── StudentDto.cs                       # Response DTO
+├── Repositories/
+│   ├── IStudentRepository.cs               # Repository interface
+│   └── StudentRepository.cs                # Data access implementation
+├── Services/
+│   ├── IStudentService.cs                  # Service interface
+│   └── StudentService.cs                   # Business logic
+├── Controllers/
+│   ├── AuthController.cs                   # JWT token generation
+│   └── StudentsController.cs               # Student CRUD endpoints
+├── Middleware/
+│   └── GlobalExceptionHandlingMiddleware.cs # Error handling
+├── Authentication/
+│   └── JwtSettings.cs                      # JWT configuration
+├── Program.cs                              # Application setup
+├── appsettings.json                        # Configuration
+├── appsettings.Development.json            # Dev configuration
+├── Dockerfile                              # Docker containerization
+├── docker-compose.yml                      # Docker Compose setup
+├── .gitignore                              # Git ignore rules
+├── README.md                               # Full documentation
+└── Student-management-system.csproj        # Project file with NuGet packages
+```
+
+## 🚀 How to Run
+
+### Prerequisites
+- .NET 10 SDK: [Download](https://dotnet.microsoft.com/download/dotnet/10.0)
+- SQL Server (LocalDB is included with Visual Studio)
+- Visual Studio Community 2026 or VS Code
+
+### Step 1: Restore NuGet Packages
+```bash
+dotnet restore
+```
+
+### Step 2: Create the Database
+```bash
+dotnet ef database update
+```
+
+This will:
+- Create `StudentManagementDb` in LocalDB
+- Create `Students` table with proper schema
+
+### Step 3: Run the Application
+```bash
+dotnet run
+```
+
+The application will start at:
+- HTTP: `https://localhost:7000`
+- Swagger UI: `https://localhost:7000/swagger/index.html`
+
+## 🔑 Getting JWT Token
+
+### Using Swagger UI
+1. Open Swagger at `https://localhost:7000/swagger/index.html`
+2. Click **"POST /api/auth/login"**
+3. Click **"Try it out"** → **"Execute"**
+4. Copy the `token` value from the response
+
+### Using cURL
+```bash
+curl -X POST "https://localhost:7000/api/auth/login" \
+  -H "Content-Type: application/json"
+```
+
+**Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "expiresIn": 3600
+}
+```
+
+## 📝 API Endpoints
+
+### Authentication (No token required)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/login` | Get JWT token |
+
+### Students (Requires JWT token)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/students` | Get all students |
+| GET | `/api/students/{id}` | Get student by ID |
+| POST | `/api/students` | Create new student |
+| PUT | `/api/students/{id}` | Update student |
+| DELETE | `/api/students/{id}` | Delete student |
+
+## 🧪 Testing with Swagger
+
+1. **Login First**
+   - Click "POST /api/auth/login"
+   - Execute to get token
+
+2. **Authorize (Paste Token)**
+   - Click "Authorize" button in top-right
+   - Paste: `Bearer <your-token-here>` (or just paste token)
+   - Click "Authorize"
+
+3. **Test Endpoints**
+   - Now you can test protected endpoints
+
+## 🧪 Testing with cURL/Postman
+
+### Create Student
+```bash
+curl -X POST "https://localhost:7000/api/students" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "age": 20,
+    "course": "Computer Science"
+  }'
+```
+
+### Get All Students
+```bash
+curl -X GET "https://localhost:7000/api/students" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+### Get Student by ID
+```bash
+curl -X GET "https://localhost:7000/api/students/1" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+### Update Student
+```bash
+curl -X PUT "https://localhost:7000/api/students/1" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "age": 21,
+    "course": "Information Technology"
+  }'
+```
+
+### Delete Student
+```bash
+curl -X DELETE "https://localhost:7000/api/students/1" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+## 🐳 Docker Deployment (Optional)
+
+### Run with Docker Compose
+```bash
+docker-compose up -d
+```
+
+This will:
+- Start SQL Server container
+- Build and run the API container
+- Create database automatically
+
+### Verify Docker
+```bash
+docker ps                          # See running containers
+docker logs student-api           # View API logs
+docker-compose down               # Stop containers
+```
+
+### API will be available at
+- `http://localhost:7000/swagger/index.html`
+
+## 📊 Database Schema
+
+```sql
+CREATE TABLE Students (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    Age INT NOT NULL,
+    Course NVARCHAR(100) NOT NULL,
+    CreatedDate DATETIME2 NOT NULL DEFAULT GETUTCDATE()
+)
+```
+
+## 🔒 Security Features
+
+1. **JWT Authentication** - All endpoints except `/api/auth/login` require token
+2. **HTTPS** - HTTPS redirection enforced
+3. **Token Expiration** - 60 minutes (configurable)
+4. **Strong Secret Key** - Change in production!
+5. **SQL Injection Prevention** - Entity Framework parameterized queries
+6. **Input Validation** - DTO validation on all requests
+7. **Error Handling** - No sensitive info in error messages
+
+## 📝 Configuration
+
+### JWT Settings (appsettings.json)
+```json
+"JwtSettings": {
+  "SecretKey": "your-super-secret-key-change-this-in-production-at-least-32-characters",
+  "Issuer": "StudentManagementAPI",
+  "Audience": "StudentManagementClient",
+  "ExpirationMinutes": 60
+}
+```
+
+### Connection String (appsettings.json)
+```json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=StudentManagementDb;Integrated Security=true;"
+}
+```
+
+## 🛠️ Troubleshooting
+
+### Database Connection Failed
+```bash
+# Check if LocalDB is installed
+SqlLocalDB info
+
+# List all LocalDB instances
+SqlLocalDB info mssqllocaldb
+
+# Start LocalDB
+SqlLocalDB start mssqllocaldb
+```
+
+### Migration Errors
+```bash
+# Remove current database
+dotnet ef database drop -f
+
+# Recreate database
+dotnet ef database update
+```
+
+### JWT Token Invalid
+- Verify token hasn't expired (60 minutes)
+- Check format: `Authorization: Bearer <token>`
+- Ensure SecretKey matches in appsettings
+
+### Port Already in Use
+- Change port in `launchSettings.json` under `properties`
+- Or kill process using the port
+
+## 📚 NuGet Packages Used
+
+- `Microsoft.EntityFrameworkCore.SqlServer` - Database access
+- `Microsoft.AspNetCore.Authentication.JwtBearer` - JWT support
+- `Swashbuckle.AspNetCore` - Swagger/OpenAPI
+- `Serilog.AspNetCore` - Logging
+- `System.IdentityModel.Tokens.Jwt` - JWT token handling
+
+## 🚢 Deployment Checklist
+
+- [ ] Change JWT SecretKey to strong value (min 32 characters)
+- [ ] Update database connection string for production
+- [ ] Change JwtSettings Issuer and Audience
+- [ ] Set environment to "Production"
+- [ ] Configure proper logging level
+- [ ] Enable CORS if frontend is separate
+- [ ] Setup HTTPS with valid certificates
+- [ ] Configure database backups
+- [ ] Review and update all appsettings
+
+## 📖 Full Documentation
+
+See **README.md** for:
+- Complete API documentation
+- Advanced configuration options
+- Unit testing setup
+- Production deployment guide
+- Angular/React UI integration guide
+
+## 🤝 Support
+
+For issues or questions, check the README.md or GitHub issues.
+
+---
+
+**Happy Coding!** 🎉
+
+Your Student Management System is ready to use. Start by running `dotnet run` and accessing Swagger at `https://localhost:7000/` 🚀
